@@ -1,5 +1,13 @@
 # TETRIDGE
 
+## GitHub Pages와 온라인 서버 배포
+
+공개 사이트: https://mjshin1003.github.io/tetridge/
+
+GitHub Pages는 정적 화면을 제공하며 Python 대전 서버는 `render.yaml`의 무료 웹 서비스로 배포합니다. Render 배포가 완료되면 `deployment.json`의 `online_url`에 실제 HTTPS 서버 주소를 넣고 main에 반영합니다. Pages 빌드는 온라인 모드와 방 초대 링크만 그 서버의 동일한 게임 화면으로 연결합니다. 로컬 2인 모드와 기존 디자인은 그대로 유지하고, WebSocket·SSE·WebRTC와 방 코드 방식은 기존 서버를 그대로 사용합니다. 서버 주소가 빈 상태에서는 온라인 배포가 완료된 것이 아닙니다.
+
+이 배포 경로는 localhost.run을 사용하지 않습니다. 민감한 파일과 로컬 기록은 `.gitignore`로 제외하며, Pages에는 `scripts/build_pages.py`가 선별한 공개 파일만 배포합니다. Render 무료 서버가 유휴 상태에서 중지되면 첫 접속 때 기동을 기다려야 하고, 서버가 재시작되면 메모리에 있던 방은 초기화됩니다.
+
 세 폴더의 메인 화면, 게임 방법, 아이템 체험을 한 웹게임으로 묶었습니다. 기존 폴더는 참고용으로 그대로 두었습니다.
 
 페이지는 `index.html`(메인), `game.html`(대전), `how-to-play.html`(규칙과 조작), `items.html`(아이템 설명)로 나뉩니다. 게임과 아이템 설명은 `item-data.js`에서 같은 아이템 정보를 읽습니다.

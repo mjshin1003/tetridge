@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 import tempfile
@@ -20,6 +21,28 @@ SECRET_PATTERNS={
     "cloud credential":r"\b(?:AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z0-9_-]{30,}|sk-[A-Za-z0-9_-]{24,})\b",
     "literal secret":r"(?i)\b(?:api[_-]?key|api[_-]?secret|password|client[_-]?secret|access[_-]?token)\b\s*[:=]\s*[\"'][^\"'\r\n]{8,}[\"']",
 }
+
+def online_redirect():
+    config_path=ROOT/"deployment.json"
+    config=json.loads(config_path.read_text(encoding="utf-8")) if config_path.exists() else {}
+    address=os.environ.get("TETRIDGE_ONLINE_URL",config.get("online_url"," ")).strip()
+    if not address:return ""
+    url=urlsplit(address)
+    if (url.scheme!="https" or not url.hostname or url.username or url.password
+            or url.path not in {"","/"} or url.query or url.fragment
+            or url.hostname=="localhost.run" or url.hostname.endswith(".localhost.run")):
+        raise SystemExit("Online server must be an HTTPS origin without credentials, a path, query or fragment.")
+    # Redirect only the online game. Its API, WebSocket and SSE remain same-origin.
+    target=json.dumps(address.rstrip("/")+"/game.html").replace("<","\\u003c")
+    return "<script>"+f"""(() => {{
+      const query = new URLSearchParams(location.search);
+      if (query.get('mode') !== 'online' && !query.has('room')) return;
+      const target = new URL({target});
+      if (target.origin === location.origin) return;
+      target.search = location.search;
+      target.hash = location.hash;
+      location.replace(target.href);
+    }})();"""+"</script>"
 
 def public_files():
     files=[p for p in ROOT.iterdir() if p.is_file() and p.suffix in PUBLIC_SUFFIXES]
@@ -67,6 +90,7 @@ def main():
     parser.add_argument("--check",action="store_true",help="Validate without writing output")
     args=parser.parse_args()
     files=public_files();validate(files)
+    redirect=online_redirect()
     print(f"Validated {len(files)} public files: relative links and sensitive-value patterns.")
     if args.check:return
     with tempfile.TemporaryDirectory(prefix="_pages_build_",dir=ROOT) as temporary:
@@ -75,6 +99,9 @@ def main():
             target=staging/source.relative_to(ROOT)
             target.parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(source,target)
+        if redirect:
+            game=staging/"game.html"
+            game.write_text(game.read_text(encoding="utf-8").replace("</head>",redirect+"</head>",1),encoding="utf-8")
         (staging/".nojekyll").touch()
         manifest={p.relative_to(staging).as_posix():hashlib.sha256(p.read_bytes()).hexdigest()
                   for p in staging.rglob("*") if p.is_file()}
