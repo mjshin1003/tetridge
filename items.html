@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eff7f8"><title>아이템 설명 · TETRIDGE</title><link rel="stylesheet" href="game.css"><link rel="stylesheet" href="visual-theme.css"></head>
+<body>
+<header class="topbar"><a class="brand match-brand" href="index.html" aria-label="TETRIDGE 홈">
+          <svg class="brand-mark" viewBox="0 0 64 52" aria-hidden="true" focusable="false">
+            <g stroke="#513b30" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M35 17C36 10 42 5 49 6C49 13 43 18 35 17Z" fill="#83a35b" />
+              <path d="M36 18L42 12" fill="none" />
+              <path d="M27 32C27 23 38 14 49 16C54 17 56 22 54 27C51 34 42 43 33 43C27 43 24 39 27 32Z" fill="#b96878" />
+              <path d="M34 31L38 28M43 24L46 22M41 35L44 32" stroke="#e8a0a3" />
+              <path d="M8 27C7 20 13 15 21 16C27 15 34 21 35 28C38 35 33 44 25 45C17 48 7 43 6 36C5 32 6 30 8 27Z" fill="#e8bb72" />
+              <path d="M12 27C13 23 16 21 20 21" stroke="#ffe0a4" fill="none" />
+              <path d="M14 33L15 34M25 24L26 25M27 37L28 36M18 41L19 41" stroke="#a57646" />
+            </g>
+          </svg>
+          <span>TETRIDGE</span>
+        </a><nav class="page-nav" aria-label="주요 메뉴"><a href="index.html">메인</a><a href="how-to-play.html">게임 방법</a><a href="game.html">게임 시작</a></nav></header>
+<main>
+  <section class="catalog" aria-labelledby="catalog-title">
+    <div class="section-head">
+      <div>
+        <h1 id="catalog-title">아이템 설명</h1>
+        <p class="eyebrow">ITEM GUIDE</p>
+      </div>
+    </div>
+    <div id="cards" class="cards"></div>
+  </section>
+</main>
+<dialog id="item-demo" class="item-demo" aria-labelledby="demo-title" aria-describedby="demo-description">
+  <div class="demo-heading"><div><p class="eyebrow">ITEM / PLAY EXAMPLE</p><h2 id="demo-title"></h2></div><button id="demo-close" class="secondary" type="button" aria-label="아이템 체험 닫기">닫기 ×</button></div>
+  <p id="demo-description"></p><ol id="demo-steps" class="demo-steps"></ol>
+  <p class="demo-note">아이템 효과를 연습하는 공간입니다. 실제 경기에는 영향을 주지 않습니다.</p>
+  <canvas id="demo-canvas" width="500" height="450" role="img" aria-label="아이템 사용 예시"></canvas>
+  <p id="demo-status" class="demo-status" role="status" aria-live="polite"></p>
+  <div class="demo-actions"><button id="demo-use" class="primary" type="button">아이템 사용해 보기</button><button id="demo-pause" class="secondary" type="button" aria-pressed="false">일시정지 ⏸</button><button id="demo-reset" class="secondary" type="button">처음부터 다시 보기 ↻</button><a class="pill" href="game.html">게임에서 사용하기 →</a></div>
+</dialog>
+<script src="planck.min.js"></script><script src="visual-art.js"></script><script src="lab-physics.js"></script><script src="item-data.js"></script><script src="item-catalog.js"></script></body></html>

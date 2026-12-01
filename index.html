@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#eff7f8" />
+    <title>TETRIDGE</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="visual-theme.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <div class="sky-glow sky-glow--left"></div>
+      <div class="sky-glow sky-glow--right"></div>
+
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="TETRIDGE 홈">
+          <svg class="brand-mark" viewBox="0 0 64 52" aria-hidden="true" focusable="false">
+            <g stroke="#513b30" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M35 17C36 10 42 5 49 6C49 13 43 18 35 17Z" fill="#83a35b" />
+              <path d="M36 18L42 12" fill="none" />
+              <path d="M27 32C27 23 38 14 49 16C54 17 56 22 54 27C51 34 42 43 33 43C27 43 24 39 27 32Z" fill="#b96878" />
+              <path d="M34 31L38 28M43 24L46 22M41 35L44 32" stroke="#e8a0a3" />
+              <path d="M8 27C7 20 13 15 21 16C27 15 34 21 35 28C38 35 33 44 25 45C17 48 7 43 6 36C5 32 6 30 8 27Z" fill="#e8bb72" />
+              <path d="M12 27C13 23 16 21 20 21" stroke="#ffe0a4" fill="none" />
+              <path d="M14 33L15 34M25 24L26 25M27 37L28 36M18 41L19 41" stroke="#a57646" />
+            </g>
+          </svg>
+          <span>TETRIDGE</span>
+        </a>
+        <button id="music-toggle" class="sound-button" data-music-mode="menu" type="button" aria-label="배경음악 켜기" aria-pressed="false" aria-controls="game-music">
+          <span aria-hidden="true">♬</span><span class="sound-label">SOUND OFF</span>
+        </button>
+      </header>
+
+      <section class="hero" id="home" aria-labelledby="game-title">
+        <div class="hero-copy">
+          <h1 id="game-title">TETRIDGE</h1>
+
+          <div class="menu-actions">
+            <button id="open-match-picker" class="primary-button" type="button" aria-haspopup="dialog">
+              <span>게임 시작</span><b aria-hidden="true">→</b>
+            </button>
+            <button id="open-profile-editor" class="secondary-button profile-menu-button" type="button" aria-haspopup="dialog">
+              <img id="menu-avatar" src="assets/kenney/character_green_front.svg" width="27" height="27" alt="">프로필 설정
+            </button>
+            <a class="secondary-button" href="how-to-play.html">
+              게임 방법 보기
+            </a>
+            <a class="secondary-button" href="items.html">
+              아이템 설명
+            </a>
+          </div>
+
+        </div>
+
+        <div class="scene" aria-label="블록 다리 게임 장면">
+          <div class="sun"></div>
+          <div class="cloud cloud--one"></div><div class="cloud cloud--two"></div>
+          <div class="bird bird--one">⌁</div><div class="bird bird--two">⌁</div>
+          <div class="falling-blocks" aria-hidden="true">
+            <svg class="tetromino tetromino--t" viewBox="0 0 66 44" role="presentation">
+              <image href="assets/kenney/block_T.svg" x="22" y="0" width="22" height="22"/><image href="assets/kenney/block_T.svg" x="0" y="22" width="22" height="22"/>
+              <image href="assets/kenney/block_T.svg" x="22" y="22" width="22" height="22"/><image href="assets/kenney/block_T.svg" x="44" y="22" width="22" height="22"/>
+            </svg>
+            <svg class="tetromino tetromino--j" viewBox="0 0 66 44" role="presentation">
+              <image href="assets/kenney/block_J.svg" x="0" y="0" width="22" height="22"/><image href="assets/kenney/block_J.svg" x="22" y="0" width="22" height="22"/>
+              <image href="assets/kenney/block_J.svg" x="44" y="0" width="22" height="22"/><image href="assets/kenney/block_J.svg" x="44" y="22" width="22" height="22"/>
+            </svg>
+            <svg class="tetromino tetromino--o" viewBox="0 0 44 44" role="presentation">
+              <image href="assets/kenney/block_O.svg" x="0" y="0" width="22" height="22"/><image href="assets/kenney/block_O.svg" x="22" y="0" width="22" height="22"/>
+              <image href="assets/kenney/block_O.svg" x="0" y="22" width="22" height="22"/><image href="assets/kenney/block_O.svg" x="22" y="22" width="22" height="22"/>
+            </svg>
+          </div>
+          <div class="island island--left" aria-hidden="true"></div>
+          <div class="island island--middle" aria-hidden="true"></div>
+          <div class="island island--right" aria-hidden="true"></div>
+          <div class="bridge" role="group" aria-label="다리 블록. 다섯 번째로 선택한 블록에서 폭발이 시작됩니다">
+            <svg class="bridge-blocks" viewBox="0 0 264 88" role="group" aria-label="다리 블록">
+              <g class="bridge-burst" aria-hidden="true">
+                <circle cx="0" cy="0" r="17"/>
+                <path d="M0 -32v12 M0 20v12 M-32 0h12 M20 0h12 M-23 -23l9 9 M14 14l9 9 M23 -23l-9 9 M-14 14l-9 9"/>
+              </g>
+              <g class="bridge-block bridge-block--i" role="button" tabindex="0" aria-label="왼쪽 하늘색 가로 블록">
+                <image href="assets/kenney/block_I.svg" x="22" y="66" width="22" height="22"/>
+                <image href="assets/kenney/block_I.svg" x="44" y="66" width="22" height="22"/>
+                <image href="assets/kenney/block_I.svg" x="66" y="66" width="22" height="22"/>
+                <image href="assets/kenney/block_I.svg" x="88" y="66" width="22" height="22"/>
+              </g>
+              <g class="bridge-block bridge-block--t" role="button" tabindex="0" aria-label="왼쪽 보라색 T 블록">
+                <image href="assets/kenney/block_T.svg" x="88" y="22" width="22" height="22"/>
+                <image href="assets/kenney/block_T.svg" x="66" y="44" width="22" height="22"/>
+                <image href="assets/kenney/block_T.svg" x="88" y="44" width="22" height="22"/>
+                <image href="assets/kenney/block_T.svg" x="110" y="44" width="22" height="22"/>
+              </g>
+              <g class="bridge-block bridge-block--j" role="button" tabindex="0" aria-label="위쪽 파란색 꺾인 블록">
+                <image href="assets/kenney/block_J.svg" x="110" y="22" width="22" height="22"/>
+                <image href="assets/kenney/block_J.svg" x="132" y="22" width="22" height="22"/>
+                <image href="assets/kenney/block_J.svg" x="154" y="22" width="22" height="22"/>
+                <image href="assets/kenney/block_J.svg" x="154" y="44" width="22" height="22"/>
+              </g>
+              <g class="bridge-block bridge-block--o" role="button" tabindex="0" aria-label="오른쪽 노란색 사각 블록">
+                <image href="assets/kenney/block_O.svg" x="176" y="22" width="22" height="22"/>
+                <image href="assets/kenney/block_O.svg" x="198" y="22" width="22" height="22"/>
+                <image href="assets/kenney/block_O.svg" x="176" y="44" width="22" height="22"/>
+                <image href="assets/kenney/block_O.svg" x="198" y="44" width="22" height="22"/>
+              </g>
+              <g class="bridge-block bridge-block--s" role="button" tabindex="0" aria-label="오른쪽 연두색 꺾인 블록">
+                <image href="assets/kenney/block_S.svg" x="220" y="22" width="22" height="22"/>
+                <image href="assets/kenney/block_S.svg" x="220" y="44" width="22" height="22"/>
+                <image href="assets/kenney/block_S.svg" x="242" y="44" width="22" height="22"/>
+                <image href="assets/kenney/block_S.svg" x="242" y="66" width="22" height="22"/>
+              </g>
+              <g class="bridge-block bridge-block--i" role="button" tabindex="0" aria-label="오른쪽 하늘색 가로 블록">
+                <image href="assets/kenney/block_I.svg" x="154" y="66" width="22" height="22"/>
+                <image href="assets/kenney/block_I.svg" x="176" y="66" width="22" height="22"/>
+                <image href="assets/kenney/block_I.svg" x="198" y="66" width="22" height="22"/>
+                <image href="assets/kenney/block_I.svg" x="220" y="66" width="22" height="22"/>
+              </g>
+            </svg>
+          </div>
+          <div class="goal-flag start-flag"><img src="assets/kenney/flag_blue_a.svg" alt=""><span>START</span></div>
+          <div class="goal-flag"><img src="assets/kenney/flag_green_a.svg" alt=""><span>GOAL</span></div>
+        </div>
+      </section>
+
+      <dialog class="menu-dialog" id="match-picker" aria-labelledby="match-picker-title">
+        <header>
+          <h2 id="match-picker-title">플레이 방식 선택</h2>
+          <form method="dialog"><button class="menu-close" aria-label="닫기">×</button></form>
+        </header>
+        <div class="match-choices">
+          <a href="game.html?mode=local"><strong>한 컴퓨터 2인</strong><span>한 키보드로 함께 플레이</span></a>
+          <a href="game.html?mode=online"><strong>온라인 매치</strong><span>방을 만들거나 방 코드로 참가</span></a>
+        </div>
+      </dialog>
+
+      <dialog class="menu-dialog" id="profile-editor" aria-labelledby="profile-editor-title">
+        <header>
+          <h2 id="profile-editor-title">프로필 설정</h2>
+          <form method="dialog"><button class="menu-close" aria-label="닫기">×</button></form>
+        </header>
+        <form id="menu-profile-form">
+          <div class="menu-profiles">
+            <fieldset>
+              <legend>내 프로필</legend>
+              <img src="assets/kenney/character_green_front.svg" width="56" height="56" alt="">
+              <label>이름 <input name="name1" maxlength="20" placeholder="플레이어 1" autocomplete="off" autofocus></label>
+              <label>캐릭터 <select name="avatar1"><option value="green">초록</option><option value="pink">분홍</option><option value="purple">보라</option></select></label>
+            </fieldset>
+            <fieldset>
+              <legend>한 컴퓨터 2P</legend>
+              <img src="assets/kenney/character_pink_front.svg" width="56" height="56" alt="">
+              <label>이름 <input name="name2" maxlength="20" placeholder="플레이어 2" autocomplete="off"></label>
+              <label>캐릭터 <select name="avatar2"><option value="green">초록</option><option value="pink">분홍</option><option value="purple">보라</option></select></label>
+            </fieldset>
+          </div>
+          <div class="menu-dialog-actions">
+            <p id="menu-profile-status" role="status"></p>
+            <button type="submit" class="primary-button">저장</button>
+          </div>
+        </form>
+      </dialog>
+
+      <aside class="dialog" aria-live="polite" aria-hidden="true">
+        <button class="dialog-close" type="button" aria-label="안내 닫기">×</button>
+        <p></p>
+      </aside>
+
+      <footer><span>DROP · STACK · CONNECT</span><span>© 2026 TETRIDGE</span></footer>
+    </main>
+    <script src="planck.min.js"></script>
+    <script src="bridge-collapse.js"></script>
+    <script src="player-profiles.js"></script>
+    <audio id="game-music" src="assets/music/tetridge-chiptune.wav" preload="none" loop></audio>
+    <script src="game-music.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: tetridge-online
+    runtime: python
+    region: singapore
+    plan: free
+    numInstances: 1
+    buildCommand: python -m py_compile server.py
+    startCommand: python -u server.py
+    healthCheckPath: /game.html
+    envVars:
+      - key: HOST
+        value: 0.0.0.0

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>게임 방법 · TETRIDGE</title>
+  <style>
+    :root{font-family:system-ui,sans-serif;color:#18213d;background:#e9f1ee}*{box-sizing:border-box}
+    body{margin:0}.wrap{max-width:900px;margin:auto;padding:28px 20px 70px}
+    header{display:flex;justify-content:space-between;gap:16px;align-items:center}a{color:#243b70}
+    h1{font-size:clamp(34px,6vw,58px);margin:45px 0 10px}h2{margin:0 0 15px}
+    .lead{font-size:19px;line-height:1.6}.card{background:#fffaf0;border:2px solid #18213d;border-radius:16px;padding:24px;margin:20px 0;box-shadow:5px 5px 0 #18213d18}
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.step{background:#edf4e8;padding:16px;border-radius:10px;line-height:1.6}
+    .keys{display:grid;grid-template-columns:1fr 1fr;gap:16px}.keys p{line-height:1.8}
+    kbd{padding:3px 7px;background:#18213d;color:#fff;border-radius:5px;font:inherit;font-size:14px;white-space:nowrap}
+    .button{display:inline-block;background:#18213d;color:white;text-decoration:none;padding:13px 18px;border-radius:8px;font-weight:700}
+    @media(max-width:600px){.keys{grid-template-columns:1fr}}
+  </style>
+  <link rel="stylesheet" href="visual-theme.css">
+  <style>
+    .wrap header { justify-content: flex-start; color: #626870; }
+    .wrap header .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: #18213d; font: 500 13px monospace; letter-spacing: .11em; }
+    .brand-mark { width: 42px; height: 35px; }
+    .loss-heading { margin-top: 24px; }
+    .step canvas { display: block; width: 100%; height: auto; margin-top: 8px; border-radius: 5px; background: #dfedf2 url('assets/kenney/background_fade_trees.svg') center bottom / cover; }
+  </style>
+</head>
+<body><main class="wrap">
+  <header><a class="brand match-brand" href="index.html" aria-label="TETRIDGE 홈">
+          <svg class="brand-mark" viewBox="0 0 64 52" aria-hidden="true" focusable="false">
+            <g stroke="#513b30" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M35 17C36 10 42 5 49 6C49 13 43 18 35 17Z" fill="#83a35b" />
+              <path d="M36 18L42 12" fill="none" />
+              <path d="M27 32C27 23 38 14 49 16C54 17 56 22 54 27C51 34 42 43 33 43C27 43 24 39 27 32Z" fill="#b96878" />
+              <path d="M34 31L38 28M43 24L46 22M41 35L44 32" stroke="#e8a0a3" />
+              <path d="M8 27C7 20 13 15 21 16C27 15 34 21 35 28C38 35 33 44 25 45C17 48 7 43 6 36C5 32 6 30 8 27Z" fill="#e8bb72" />
+              <path d="M12 27C13 23 16 21 20 21" stroke="#ffe0a4" fill="none" />
+              <path d="M14 33L15 34M25 24L26 25M27 37L28 36M18 41L19 41" stroke="#a57646" />
+            </g>
+          </svg>
+          <span>TETRIDGE</span>
+        </a></header>
+  <h1>게임 방법</h1>
+  <section class="card"><h2>승리 조건</h2><div class="steps"><div class="step"><strong>1. 블록 놓기</strong><canvas width="480" height="280" role="img" aria-label="블록이 떨어져 섬 위에 착지하는 모습"></canvas></div>
+<div class="step"><strong>2. 두 플래그 잇기</strong><canvas width="480" height="280" role="img" aria-label="마지막 T 블록을 가운데 섬에 내려 두 깃발을 연결하는 장면"></canvas></div>
+<div class="step"><strong>3. 다리 지탱하기</strong><canvas width="480" height="280" role="img" aria-label="여섯 블록으로 만든 다리가 3초 동안 버티는 모습. 승리 판정은 0.7초입니다."></canvas></div></div><h2 class="loss-heading">패배 조건</h2><ul><li>블록이 빨간 쌓기 제한선 위에 착지할 때</li><li>다음 블록이 나올 공간이 막힐 때</li><li>목숨을 모두 잃을 때</li></ul></section>
+  <section class="card"><h2>한 컴퓨터 2인 조작</h2><div class="keys">
+    <p><strong>1P</strong><br><kbd>A</kbd> <kbd>D</kbd> 이동<br><kbd>W</kbd> <kbd>S</kbd> 회전<br><kbd>F</kbd> 즉시 낙하<br><kbd>E</kbd> 아이템 조준·확정</p>
+    <p><strong>2P</strong><br><kbd>←</kbd> <kbd>→</kbd> 이동<br><kbd>↑</kbd> <kbd>↓</kbd> 회전<br><kbd>Enter</kbd> 즉시 낙하<br><kbd>/</kbd> 아이템 조준·확정</p>
+  </div><p>게임 화면을 선택하면 키보드로 조작할 수 있습니다. 한 컴퓨터에서는 두 사람이 동시에 위의 키를 사용합니다. 온라인에서는 방을 만든 사람이 1P, 참가한 사람이 2P이며, 두 사람 모두 방 생성·참가 전에 WASD 또는 방향키 방식을 각자 고릅니다. WASD를 고르면 위의 1P 키, 방향키를 고르면 위의 2P 키로 자기 블록을 조작합니다. 두 사람이 같은 방식을 골라도 각자 기기를 사용하므로 충돌하지 않습니다.</p></section>
+  <section class="card"><h2>아이템과 온라인 방</h2><p>블록을 착지시키면 가끔 랜덤 아이템을 얻습니다. 획득한 아이템은 블록 위에 잠시 표시됩니다. 1P는 <kbd>E</kbd>, 2P는 <kbd>/</kbd>로 조준을 시작합니다. 조준 중 좌우 이동키로 위치를 한 칸씩 옮기고, 1P는 <kbd>W</kbd>로 내 화면·<kbd>S</kbd>로 상대 화면을 고릅니다. 2P는 <kbd>↑</kbd>로 내 화면·<kbd>↓</kbd>로 상대 화면을 고릅니다. 아이템 키를 다시 누르면 사용하고, 1P <kbd>F</kbd> 또는 2P <kbd>Enter</kbd>로 취소합니다. 선글라스는 항상 상대에게 적용됩니다.</p><p>온라인 방은 서버에서 게임을 열었을 때 사용할 수 있습니다. 한 사람이 방을 만들고 6자리 코드 또는 초대 링크를 상대에게 보내세요. 방을 만든 브라우저가 물리 계산을 맡으므로 경기가 끝날 때까지 열어 두어야 합니다.</p></section>
+  <p>상대가 보낸 미니 블록과 랜덤 상자에서 나온 블록이 떨어져도 목숨은 줄지 않습니다. 닉네임과 캐릭터는 게임 화면의 <strong>플레이어 프로필</strong>에서 설정할 수 있습니다.</p>
+  <a class="button" href="game.html">게임 시작 →</a> <a href="items.html">아이템 설명</a> · <a href="game.html?mode=landing">연습</a>
+</main><script src="planck.min.js"></script><script src="visual-art.js"></script><script src="lab-physics.js"></script><script src="bridge-rule.js"></script><script src="guide-scenes.js"></script></body></html>

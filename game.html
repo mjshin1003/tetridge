@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eff7f8"><title>게임 · TETRIDGE</title><link rel="stylesheet" href="game.css"><link rel="stylesheet" href="visual-theme.css"></head>
+<body>
+<header class="topbar"><a class="brand match-brand" href="index.html" aria-label="TETRIDGE 홈">
+          <svg class="brand-mark" viewBox="0 0 64 52" aria-hidden="true" focusable="false">
+            <g stroke="#513b30" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M35 17C36 10 42 5 49 6C49 13 43 18 35 17Z" fill="#83a35b" />
+              <path d="M36 18L42 12" fill="none" />
+              <path d="M27 32C27 23 38 14 49 16C54 17 56 22 54 27C51 34 42 43 33 43C27 43 24 39 27 32Z" fill="#b96878" />
+              <path d="M34 31L38 28M43 24L46 22M41 35L44 32" stroke="#e8a0a3" />
+              <path d="M8 27C7 20 13 15 21 16C27 15 34 21 35 28C38 35 33 44 25 45C17 48 7 43 6 36C5 32 6 30 8 27Z" fill="#e8bb72" />
+              <path d="M12 27C13 23 16 21 20 21" stroke="#ffe0a4" fill="none" />
+              <path d="M14 33L15 34M25 24L26 25M27 37L28 36M18 41L19 41" stroke="#a57646" />
+            </g>
+          </svg>
+          <span>TETRIDGE</span>
+        </a><nav class="page-nav" aria-label="주요 메뉴"><a href="index.html">메인</a><a href="how-to-play.html">게임 방법</a><a href="items.html">아이템 설명</a></nav></header>
+<main>
+<section id="sim" class="sim game-page" aria-labelledby="sim-title"><div class="section-head"><div><h1 id="sim-title">TETRIDGE</h1></div><span class="lab-badge" id="mode-badge">한 컴퓨터 2인</span></div>
+<aside id="music-controls" class="music-controls" aria-label="배경음악 설정">
+  <button id="music-toggle" class="text-btn" type="button" aria-pressed="false" aria-controls="game-music">음악 켜기</button>
+  <label for="music-volume">음량 <output id="music-volume-value" for="music-volume">25%</output></label>
+  <input id="music-volume" type="range" min="0" max="100" step="1" value="25" aria-label="배경음악 음량">
+  <span id="music-status">클릭하거나 키를 누르면 재생돼요</span>
+</aside>
+<div id="game-loading" class="mode-panel">
+  <p id="game-loading-status" role="status">게임을 불러오는 중입니다.</p>
+</div>
+<div id="online-lobby" class="mode-panel" hidden>
+  <div><strong>온라인 매치</strong><p id="network-status" role="status">방을 만들거나 받은 방 코드로 참가하세요.</p></div>
+  <div id="online-controls" class="online-controls">
+    <label for="control-scheme">내 조작 키
+      <select id="control-scheme"><option value="arrows">방향키 · Enter 낙하 · / 아이템</option><option value="wasd">WASD · F 낙하 · E 아이템</option></select>
+    </label>
+    <button id="confirm-controls" class="secondary" type="button">이 키로 시작</button>
+    <p id="control-choice-status" role="status">1P와 2P 모두 각자 기기에서 원하는 키를 고른 뒤 방을 만들거나 참가하세요.</p>
+  </div>
+  <div class="mode-actions" id="mode-actions">
+    <button id="create-room" class="primary" type="button">방 만들기</button>
+    <form id="join-form" class="join-actions">
+      <label class="join-field">방 코드 <input id="room-code" maxlength="6" autocomplete="off" inputmode="text" aria-label="방 코드 6자리"></label>
+      <button id="join-room" class="secondary" type="submit">참가</button>
+    </form>
+  </div>
+  <div id="invite-box" class="invite-box" hidden>
+    <div class="room-summary"><span>방 코드 <strong id="invite-code"></strong></span><span id="room-count"></span></div>
+    <p id="room-connections"></p>
+    <label class="invite-address">초대 주소 <input id="invite-address" type="url" readonly></label>
+    <div class="room-actions">
+      <button id="copy-code" class="secondary" type="button">방 코드 복사</button>
+      <button id="copy-link" class="secondary" type="button">초대 링크 복사</button>
+      <a id="invite-link" class="secondary" href="#" target="_blank" rel="noopener">초대 링크 열기</a>
+      <button id="leave-room" class="secondary" type="button">방 나가기</button>
+    </div>
+    <p id="room-feedback" role="status"></p>
+  </div>
+</div>
+<div id="match-play" hidden>
+<details class="match-profiles">
+  <summary>플레이어 프로필</summary>
+  <p>이 브라우저에 저장합니다. 온라인 방에서는 내 닉네임과 캐릭터가 상대에게 표시됩니다.</p>
+  <form id="profile-form">
+    <div class="profile-fields" id="first-profile">
+      <strong id="my-profile-seat">1player 프로필</strong>
+      <label>닉네임 <input id="profile-name1" maxlength="20" placeholder="플레이어 닉네임" autocomplete="off"></label>
+      <label>캐릭터 <select id="profile-avatar1"><option value="green">초록</option><option value="pink">분홍</option><option value="purple">보라</option></select></label>
+      <img id="profile-preview1" src="assets/kenney/character_green_front.svg" width="44" height="44" alt="">
+    </div>
+    <div class="profile-fields" id="local-profile">
+      <strong>2player 프로필</strong>
+      <label>닉네임 <input id="profile-name2" maxlength="20" placeholder="2P 닉네임" autocomplete="off"></label>
+      <label>캐릭터 <select id="profile-avatar2"><option value="green">초록</option><option value="pink">분홍</option><option value="purple">보라</option></select></label>
+      <img id="profile-preview2" src="assets/kenney/character_pink_front.svg" width="44" height="44" alt="">
+    </div>
+    <button id="profile-save" type="submit" class="secondary">프로필 저장</button>
+    <p id="profile-feedback" role="status"></p>
+  </form>
+</details>
+<div class="sim-help"><div id="control-help"><div class="player-controls">
+    <strong>1P</strong>
+    <div class="key-guide">
+      <div class="key-row">
+        <span><kbd>W</kbd>오른쪽 회전</span>
+        <span><kbd>E</kbd>아이템</span>
+      </div>
+      <div class="key-row">
+        <span><kbd>A</kbd>왼쪽 이동</span>
+        <span><kbd>S</kbd>왼쪽 회전</span>
+        <span><kbd>D</kbd>오른쪽 이동</span>
+        <span><kbd>F</kbd>즉시 낙하</span>
+      </div>
+    </div>
+  </div>
+  <div class="player-controls">
+    <strong>2P</strong>
+    <div class="key-guide p2-keys">
+      <div class="key-row">
+        <span><kbd>Enter</kbd>즉시 낙하</span>
+        <span><kbd>↑</kbd>오른쪽 회전</span>
+      </div>
+      <div class="key-row">
+        <span><kbd>/</kbd>아이템</span>
+        <span><kbd>←</kbd>왼쪽 이동</span>
+        <span><kbd>↓</kbd>왼쪽 회전</span>
+        <span><kbd>→</kbd>오른쪽 이동</span>
+      </div>
+    </div>
+  </div>
+</div><a href="how-to-play.html">승리 &amp; 상세 조작 방법</a> · <a href="items.html">아이템</a></div>
+<div class="difficulty-control"><label for="friction"><span class="friction-label"><b aria-hidden="true">μ</b> <span id="friction-caption">마찰계수</span></span> <output id="friction-value" for="friction">0.65</output></label><input id="friction" type="range" min="0" max="1" step="0.01" value="0.65"><div class="friction-scale"><span>0</span><span>1</span></div></div>
+<div id="arena" class="lab-layout"><div class="stage-panel"><div class="stage-labels"><label id="demo-center-option" hidden><input type="checkbox" id="demo-center" checked> 무게중심</label><button id="fullscreen" class="text-btn" type="button" aria-pressed="false">전체 화면 ⛶</button></div>
+<div class="match-players" aria-label="참가 플레이어">
+  <div><img id="match-avatar1" src="assets/kenney/character_green_front.svg" width="34" height="34" alt=""><span><small>1P</small> <strong id="match-name1">플레이어 1</strong></span></div>
+  <div><img id="match-avatar2" src="assets/kenney/character_pink_front.svg" width="34" height="34" alt=""><span><small>2P</small> <strong id="match-name2">플레이어 2</strong></span></div>
+</div>
+<div class="board-frame">
+<div class="board-playfield">
+  <canvas id="world" width="1000" height="450" tabindex="0" aria-label="2인 블록 다리 게임. 1P A D 이동 W S 회전, 2P 좌우 이동 위아래 회전. 1P F / 2P Enter: 즉시 낙하, 1P E / 2P 슬래시: 아이템 조준과 사용"></canvas>
+  <div class="board-lives">
+    <div class="life-meter" id="lives1" role="img"><span>1P</span></div>
+    <div class="life-meter" id="lives2" role="img"><span>2P</span></div>
+  </div>
+  <div id="match-results" class="match-results" role="status" hidden>
+    <div class="result-card"><span id="result-name1"></span><strong id="result1"></strong></div>
+    <div class="result-card"><span id="result-name2"></span><strong id="result2"></strong></div>
+  </div>
+  <div id="match-action" class="match-action" hidden>
+    <button id="blast" type="button">
+      <kbd id="blast-key">E</kbd>
+      <span>키를 눌러 <strong>상대 다리를 터뜨리세요</strong></span>
+    </button>
+  </div>
+</div>
+<aside class="item-panels" aria-label="플레이어별 랜덤 아이템">
+  <section class="player-items" aria-labelledby="owner1">
+    <div id="held-icon1" class="held-icon" aria-hidden="true">?</div>
+    <div class="item-summary">
+      <span class="item-owner" id="owner1">1P 아이템</span>
+      <h3 id="held-name1">없음</h3>
+      <p id="preview1"></p>
+    </div>
+    <div class="item-actions">
+      <button id="use1" class="primary" type="button" disabled>조준 · E</button>
+      <button id="drop1" class="secondary" type="button">낙하 · F</button>
+    </div>
+  </section>
+  <section class="player-items" aria-labelledby="owner2">
+    <div id="held-icon2" class="held-icon" aria-hidden="true">?</div>
+    <div class="item-summary">
+      <span class="item-owner" id="owner2">2P 아이템</span>
+      <h3 id="held-name2">없음</h3>
+      <p id="preview2"></p>
+    </div>
+    <div class="item-actions">
+      <button id="use2" class="primary" type="button" disabled>조준 · /</button>
+      <button id="drop2" class="secondary" type="button">낙하 · Enter</button>
+    </div>
+  </section>
+</aside>
+</div>
+<p id="status" role="status" aria-live="polite">블록을 착지시키면 가끔 랜덤 아이템을 얻습니다.</p>
+<div class="stage-bottom"><button id="pause" class="text-btn" type="button">일시 정지</button><button id="reset" class="text-btn" type="button">게임 다시 시작 ↻</button></div>
+</div></div></div></section>
+<footer><span>DROP · STACK · CONNECT</span><span>TETRIDGE / TWO PLAYER GAME</span></footer>
+</main>
+<audio id="game-music" src="assets/music/tetridge-chiptune.wav" preload="none" loop></audio>
+<script src="game-music.js"></script>
+<script src="planck.min.js"></script>
+<script src="visual-art.js"></script>
+<script src="lab-physics.js"></script>
+<script src="bridge-rule.js"></script>
+<script src="item-data.js"></script>
+<script src="bridge-collapse.js"></script>
+<script src="player-profiles.js"></script>
+<script src="game-finale.js"></script>
+<script src="game-network.js"></script>
+<script src="game.js"></script>
+<script>
+  if(!document.getElementById('game-loading').hidden){
+    document.getElementById('game-loading-status').textContent =
+      '게임 파일을 불러오지 못했습니다. 새로고침해도 문제가 계속되면 서버 상태를 확인해 주세요.';
+  }
+</script>
+</body></html>

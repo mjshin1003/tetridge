@@ -1,0 +1,24 @@
+# Local classrooms, credentials, caches and runtime files
+.clear/
+sites/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.sqlite3
+*.db
+*.log
+__pycache__/
+*.py[cod]
+node_modules/
+_site/
+.publish/
+_pages_build_*/
+온라인 대전 주소.txt
+온라인 대전 실행 상태.json
+.DS_Store
+Thumbs.db
